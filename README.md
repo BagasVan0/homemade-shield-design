@@ -30,7 +30,7 @@ so, what i make rn is building a **water + lead** radiation shield in OpenMC, on
 ## How to run
 ```bash
 source venv/bin/activate
-python3 scripts/final_nuke.py
+python3 nuke/final_nuke.py
 ```
 You'll need OpenMC + ENDF/B-VII.1 data. The data path is set inside each script.
 
