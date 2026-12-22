@@ -1,8 +1,8 @@
-# 🛡️ shield-lab
+# homemade shield design (by me)
 
-A side quest that got kinda serious: building a **water + lead** radiation shield in OpenMC, on an 8 GB M2 MacBook that got pretty toasty.
+so, what i make rn is building a **water + lead** radiation shield in OpenMC, on an 8 GB M2 MacBook that got pretty toasty.
 
-## The winner
+## Result (Final exceed)
 **37 cm of water + 2 cm of lead** is enough to stay under 10 µSv/h. Let's go.
 
 | Source (neutrons/s) | Total thickness | Dose (µSv/h) |
@@ -11,7 +11,7 @@ A side quest that got kinda serious: building a **water + lead** radiation shiel
 | 2e7 | 44 cm | 8.97 |
 | 4e7 | 49 cm | 9.51 |
 
-![plot](results/shield.png)
+![plot](results/shields.png)
 
 ## What I figured out
 - Water is great at stopping neutrons, lead is great at stopping gamma.
@@ -20,17 +20,17 @@ A side quest that got kinda serious: building a **water + lead** radiation shiel
 - Guessing isn't enough. I thought a design was safe, then the sim said nope.
 
 ## What's inside
-- `shield.py`: water vs iron showdown
-- `multi_layer.py`: trying out layer arrangements
-- `layer_material.py`: iron vs lead
-- `min_thickness.py`: finding the thinnest shield that's still safe
-- `plot_dose.py`: makes the plot
-- `scratch/`: early fumbling around, don't trust it
+- `shields.py`: water vs iron showdown
+- `multilayer.py`: trying out layer arrangements
+- `final1.py`: iron vs lead
+- `final_nuke.py`: finding the thinnest shield that's still safe
+- `plot.py`: makes the plot
+- `scratch/`: early fumbling around, don't trust on it
 
 ## How to run
 ```bash
 source venv/bin/activate
-python3 scripts/min_thickness.py
+python3 scripts/final_nuke.py
 ```
 You'll need OpenMC + ENDF/B-VII.1 data. The data path is set inside each script.
 
