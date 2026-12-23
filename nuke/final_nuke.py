@@ -4,11 +4,11 @@ import numpy as np
 openmc.config['cross_sections'] = os.path.expanduser('~/nuclear/data_gamma/cross_sections.xml')
 
 def mats(elements, rho):
-    k = openmc.Material()
+    m = openmc.Material()
     for name, n in elements:
-        k.add_element(name, n)
-    k.set_density('g/cm3', rho)
-    return k
+        m.add_element(name, n)
+    m.set_density('g/cm3', rho)
+    return m
 
 def dose(R, pb=2):
     openmc.reset_auto_ids()
