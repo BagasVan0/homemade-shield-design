@@ -3,7 +3,7 @@
 so, what i make rn is building a **water + lead** radiation shield in OpenMC, on an 8 GB M2 MacBook that got pretty toasty.
 
 ## Result (Final exceed)
-**37 cm of water + 2 cm of lead** is enough to stay under 10 µSv/h. Let's go.
+**37 cm of water + 2 cm of lead** is enough to stay under 10 µSv/h.
 
 | Source (neutrons/s) | Total thickness | Dose (µSv/h) |
 |---|---|---|
