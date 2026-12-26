@@ -10,7 +10,7 @@ def mats(elements, rho):
     m.set_density('g/cm3', rho)
     return m
 
-def dose(R, pb=2):
+def dose(R, pb=2, split=False):
     openmc.reset_auto_ids()
     water = mats([('H', 2), ('O', 1)], 1.0)
     lead = mats([('Pb', 1)], 11.35)
@@ -42,12 +42,15 @@ def dose(R, pb=2):
     k = 1e7 * 3600 / 1e6 / (4/3 * np.pi * ((R+1)**3 - R**3))
     with openmc.StatePoint(model.run(output=False)) as sp:
         tallies = [sp.get_tally(name=p) for p in ['neutron', 'photon']]
+        if split:
+            return [(t.mean.sum()*k, t.std_dev.sum()*k) for t in tallies]
         total = sum(t.mean.sum() for t in tallies) * k
         err = np.hypot(*[t.std_dev.sum() for t in tallies]) * k
     return total, err
 
-for R, mult in [(44, 2), (49, 4)]:
-    total, err = dose(R)
-    total, err = total * mult, err * mult
-    status = "SAFE" if total + 2*err < 10 else "OVER/MARGINAL"
-    print(f"source {mult}x, total {R} cm: {total:.2f} +/- {err:.2f} {status}", flush=True)
+if __name__ == "__main__":    
+    for R, mult in [(44, 2), (49, 4)]:
+        total, err = dose(R)
+        total, err = total * mult, err * mult
+        status = "SAFE" if total + 2*err < 10 else "OVER/MARGINAL"
+        print(f"source {mult}x, total {R} cm: {total:.2f} +/- {err:.2f} {status}", flush=True)
